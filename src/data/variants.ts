@@ -8,7 +8,8 @@
 //   "groom-first"            → Mohit first, all events
 //   "reception"              → Mohit first, The Royal Reception only, no scratch card,
 //                              its own RSVP form
-//   "wedding-reception"      → Mohit first, Anand Karaj + The Royal Reception
+//   "wedding-reception"      → Mohit first, Anand Karaj + The Royal Reception,
+//                              its own RSVP form
 //
 // The value is read at build time, so after changing it in Vercel you must
 // redeploy that project for it to take effect.
@@ -41,6 +42,8 @@ const VARIANTS = {
     groomFirst: true,
     eventIds: ["anand-karaj", "reception"],
     showScratchReveal: true,
+    rsvpHref:
+      "https://docs.google.com/forms/d/e/1FAIpQLSeYKcuiXYOZU6EGUW2NMlubAqYm43RhmLfkbZP1fw3Z_gTrng/viewform?usp=header",
   },
 } satisfies Record<string, VariantConfig>;
 
