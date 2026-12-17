@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Cormorant_Garamond, Parisienne, Lora } from "next/font/google";
 import "./globals.css";
+import { orderedCouple } from "@/data/variants";
 
 const cormorant = Cormorant_Garamond({
   subsets: ["latin"],
@@ -25,9 +26,8 @@ const lora = Lora({
 });
 
 export const metadata: Metadata = {
-  title: "Jassimran & Mohit — Wedding Invitation",
-  description:
-    "Join us in celebrating the wedding of Jassimran Kaur Arora & Mohit Singh Sukhija.",
+  title: `${orderedCouple[0].first} & ${orderedCouple[1].first} — Wedding Invitation`,
+  description: `Join us in celebrating the wedding of ${orderedCouple[0].full} & ${orderedCouple[1].full}.`,
 };
 
 export const viewport: Viewport = {

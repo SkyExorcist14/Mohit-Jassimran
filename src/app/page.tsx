@@ -14,7 +14,7 @@ import OrnamentalDivider from "@/components/OrnamentalDivider";
 import MusicControl, { MusicControlHandle } from "@/components/MusicControl";
 import RSVPSection from "@/components/RSVPSection";
 import Footer from "@/components/Footer";
-import { events } from "@/data/weddingData";
+import { visibleEvents } from "@/data/variants";
 
 type Stage = "closed" | "opening" | "open";
 
@@ -128,7 +128,7 @@ export default function Home() {
             </motion.div>
 
             <div className="relative mt-10">
-              {events.map((event, i) => (
+              {visibleEvents.map((event, i) => (
                 <EventCard key={event.id} event={event} index={i} />
               ))}
             </div>

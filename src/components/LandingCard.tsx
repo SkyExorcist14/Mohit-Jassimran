@@ -3,7 +3,7 @@
 import { useRef } from "react";
 import { motion, useMotionValue, useTransform } from "framer-motion";
 import FloatingPetals from "./FloatingPetals";
-import { couple } from "@/data/weddingData";
+import { orderedCouple } from "@/data/variants";
 import { usePrefersReducedMotion } from "@/lib/utils";
 
 type LandingCardProps = {
@@ -120,9 +120,9 @@ export default function LandingCard({ onOpen }: LandingCardProps) {
         </motion.div>
 
         <h1 className="mt-10 font-script text-4xl leading-tight text-bark sm:text-5xl">
-          {couple.brideFirst}
+          {orderedCouple[0].first}
           <span className="mx-2 font-heading text-2xl text-gold-500 sm:text-3xl">&amp;</span>
-          {couple.groomFirst}
+          {orderedCouple[1].first}
         </h1>
 
         <div className="mt-6 h-px w-16 bg-gold-400/50" />

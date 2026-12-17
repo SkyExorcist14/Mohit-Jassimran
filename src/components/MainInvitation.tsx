@@ -3,7 +3,7 @@
 import { motion } from "framer-motion";
 import FloatingLanterns from "./FloatingLanterns";
 import OrnamentalDivider from "./OrnamentalDivider";
-import { couple } from "@/data/weddingData";
+import { orderedCouple } from "@/data/variants";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 28 },
@@ -11,6 +11,7 @@ const fadeUp = {
 };
 
 export default function MainInvitation() {
+  const [first, second] = orderedCouple;
   return (
     <section className="relative overflow-hidden bg-gradient-to-b from-ivory-50 via-ivory-100 to-ivory-200 px-5 py-16 sm:px-6 sm:py-24">
       {/* warm sky lanterns drifting up behind everything */}
@@ -99,13 +100,13 @@ export default function MainInvitation() {
           >
             <div className="flex-1">
               <h2 className="font-script text-[2.1rem] leading-[1.15] text-maroon sm:text-[2.6rem]">
-                {couple.brideFull}
+                {first.full}
               </h2>
               <p className="mt-2 font-body text-xs text-bark/70 sm:text-sm">
-                {couple.brideParents}
+                {first.parents}
               </p>
               <p className="mt-1 font-body text-[0.7rem] text-bark/55 sm:text-xs">
-                {couple.brideGrandparents}
+                {first.grandparents}
               </p>
             </div>
 
@@ -115,13 +116,13 @@ export default function MainInvitation() {
 
             <div className="flex-1">
               <h2 className="font-script text-[2.1rem] leading-[1.15] text-maroon sm:text-[2.6rem]">
-                {couple.groomFull}
+                {second.full}
               </h2>
               <p className="mt-2 font-body text-xs text-bark/70 sm:text-sm">
-                {couple.groomParents}
+                {second.parents}
               </p>
               <p className="mt-1 font-body text-[0.7rem] text-bark/55 sm:text-xs">
-                {couple.groomGrandparents}
+                {second.grandparents}
               </p>
             </div>
           </motion.div>

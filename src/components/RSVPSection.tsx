@@ -5,19 +5,22 @@ import { AnimatePresence, motion } from "framer-motion";
 import { Heart, Gift, Shirt, X } from "lucide-react";
 import OrnamentalDivider from "./OrnamentalDivider";
 import { rsvp } from "@/data/weddingData";
+import { isEventVisible } from "@/data/variants";
 
 const ATTIRE_SUGGESTIONS = [
-  { event: "Haldi", note: "Casual and flowy lightweight clothing." },
+  { eventId: "haldi", event: "Haldi", note: "Casual and flowy lightweight clothing." },
   {
+    eventId: "sangeet",
     event: "Sangeet",
     note: "Bright & Colorful Indian Party Wear, something that can easily show off your wild moves.",
   },
   {
+    eventId: "anand-karaj",
     event: "Anand Karaj",
     note: "Modest traditional or formal Indian attire. Heads are required to be covered, and shoes and socks are to be removed inside the Gurudwara.",
   },
-  { event: "Reception", note: "Black Tie / Formal Evening Wear." },
-];
+  { eventId: "reception", event: "Reception", note: "Black Tie / Formal Evening Wear." },
+].filter(({ eventId }) => isEventVisible(eventId)); // only events this version of the invite shows
 
 export default function RSVPSection() {
   const [giftOpen, setGiftOpen] = useState(false);

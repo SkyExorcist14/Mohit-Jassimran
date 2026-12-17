@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { orderedCouple } from "@/data/variants";
 
 /**
  * A single framed portrait of the couple, sitting between the Save-the-Date
@@ -58,7 +59,7 @@ export default function CouplePhoto() {
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src="/images/couple.jpeg"
-                alt="Jassimran and Mohit"
+                alt={`${orderedCouple[0].first} and ${orderedCouple[1].first}`}
                 className="h-[26rem] w-full object-cover"
                 style={{ objectPosition: "center 35%" }}
               />
