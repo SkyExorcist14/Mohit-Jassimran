@@ -14,7 +14,7 @@ import OrnamentalDivider from "@/components/OrnamentalDivider";
 import MusicControl, { MusicControlHandle } from "@/components/MusicControl";
 import RSVPSection from "@/components/RSVPSection";
 import Footer from "@/components/Footer";
-import { visibleEvents } from "@/data/variants";
+import { showScratchReveal, visibleEvents } from "@/data/variants";
 
 type Stage = "closed" | "opening" | "open";
 
@@ -72,7 +72,8 @@ export default function Home() {
           <MainInvitation />
 
           <div className="relative overflow-hidden bg-gradient-to-b from-ivory-50 via-ivory-100 to-ivory-50 px-5 py-14 sm:px-6 sm:py-20">
-            {/* ── SAVE THE DATE ── */}
+            {/* ── SAVE THE DATE ── (hidden in the reception-only version) */}
+            {showScratchReveal && (
             <motion.div
               initial="hidden"
               whileInView="visible"
@@ -105,9 +106,16 @@ export default function Home() {
                 )}
               </AnimatePresence>
             </motion.div>
+            )}
 
-            {/* ── COUPLE PORTRAIT ── */}
-            <CouplePhoto />
+            {/* ── COUPLE PORTRAIT ── (pulled up when there's no scratch card above it) */}
+            {showScratchReveal ? (
+              <CouplePhoto />
+            ) : (
+              <div className="-mt-16 sm:-mt-20">
+                <CouplePhoto />
+              </div>
+            )}
 
             {/* ── EVENTS SCHEDULE ── */}
             <motion.div

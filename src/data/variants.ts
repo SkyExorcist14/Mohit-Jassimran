@@ -6,27 +6,42 @@
 //
 //   (not set) or "classic"   → Jassimran first, all events (the original site)
 //   "groom-first"            → Mohit first, all events
-//   "reception"              → Mohit first, The Royal Reception only
+//   "reception"              → Mohit first, The Royal Reception only, no scratch card,
+//                              its own RSVP form
 //   "wedding-reception"      → Mohit first, Anand Karaj + The Royal Reception
 //
 // The value is read at build time, so after changing it in Vercel you must
 // redeploy that project for it to take effect.
 // ─────────────────────────────────────────────────────────────────────────────
 
-import { couple, events, type WeddingEvent } from "./weddingData";
+import { couple, events, rsvp, type WeddingEvent } from "./weddingData";
 
 type VariantConfig = {
   /** Show Mohit's name before Jassimran's everywhere on the site. */
   groomFirst: boolean;
   /** Event ids to show, in their normal order. `null` = every event. */
   eventIds: string[] | null;
+  /** Show the "Scratch to Reveal" date card (and the countdown it unlocks). */
+  showScratchReveal: boolean;
+  /** RSVP form for this version. Leave out to use the main one in weddingData. */
+  rsvpHref?: string;
 };
 
 const VARIANTS = {
-  classic: { groomFirst: false, eventIds: null },
-  "groom-first": { groomFirst: true, eventIds: null },
-  reception: { groomFirst: true, eventIds: ["reception"] },
-  "wedding-reception": { groomFirst: true, eventIds: ["anand-karaj", "reception"] },
+  classic: { groomFirst: false, eventIds: null, showScratchReveal: true },
+  "groom-first": { groomFirst: true, eventIds: null, showScratchReveal: true },
+  reception: {
+    groomFirst: true,
+    eventIds: ["reception"],
+    showScratchReveal: false,
+    rsvpHref:
+      "https://docs.google.com/forms/d/e/1FAIpQLSdGuDg9n3VTyrwkzpckren7pmBScIaPyHi5T8uqFKnwRacjwg/viewform?usp=header",
+  },
+  "wedding-reception": {
+    groomFirst: true,
+    eventIds: ["anand-karaj", "reception"],
+    showScratchReveal: true,
+  },
 } satisfies Record<string, VariantConfig>;
 
 export type InviteVariant = keyof typeof VARIANTS;
@@ -49,6 +64,12 @@ export const visibleEvents: WeddingEvent[] =
   config.eventIds === null
     ? events
     : events.filter((e) => (config.eventIds as string[]).includes(e.id));
+
+/** Whether this version shows the "Scratch to Reveal" date card. */
+export const showScratchReveal = config.showScratchReveal;
+
+/** The RSVP form link for this version. */
+export const rsvpHref: string = config.rsvpHref ?? rsvp.href;
 
 /** True when the event with this id is shown in this version. */
 export const isEventVisible = (id: string) => visibleEvents.some((e) => e.id === id);

@@ -5,7 +5,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { Heart, Gift, Shirt, X } from "lucide-react";
 import OrnamentalDivider from "./OrnamentalDivider";
 import { rsvp } from "@/data/weddingData";
-import { isEventVisible } from "@/data/variants";
+import { isEventVisible, rsvpHref } from "@/data/variants";
 
 const ATTIRE_SUGGESTIONS = [
   { eventId: "haldi", event: "Haldi", note: "Casual and flowy lightweight clothing." },
@@ -47,7 +47,7 @@ export default function RSVPSection() {
         <div className="mt-9 flex flex-wrap items-center justify-center gap-4">
           {rsvp.ready ? (
             <a
-              href={rsvp.href}
+              href={rsvpHref}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 rounded-full bg-maroon px-8 py-3 font-body text-sm font-medium text-cream-50 shadow-gold transition hover:bg-maroon-dark"
