@@ -6,7 +6,8 @@
 # put a tag in the commit message, e.g.
 #   [only:reception]
 #   [only:reception,groom-first]
-# Names: classic, groom-first, reception, wedding-reception.
+# Names: classic, groom-first, reception, wedding-reception,
+# sangeet-wedding-reception.
 # Anything unclear falls back to building, so a site is never left stale.
 
 tags=$(printf '%s' "$VERCEL_GIT_COMMIT_MESSAGE" | grep -o '\[only:[^]]*\]' | head -n 1 | sed -e 's/^\[only://' -e 's/\]$//' -e 's/ //g')

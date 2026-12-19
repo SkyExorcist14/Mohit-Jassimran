@@ -1,7 +1,7 @@
 // ─────────────────────────────────────────────────────────────────────────────
 // INVITE VERSIONS
 //
-// One codebase builds four versions of the invitation. Each Vercel project
+// One codebase builds five versions of the invitation. Each Vercel project
 // picks its version with the environment variable NEXT_PUBLIC_INVITE_VARIANT:
 //
 //   (not set) or "classic"   → Jassimran first, all events (the original site)
@@ -10,6 +10,8 @@
 //                              its own RSVP form
 //   "wedding-reception"      → Mohit first, Anand Karaj + The Royal Reception,
 //                              its own RSVP form
+//   "sangeet-wedding-reception" → Mohit first, Sangeet + Anand Karaj + Reception,
+//                              same RSVP form as wedding-reception
 //
 // The value is read at build time, so after changing it in Vercel you must
 // redeploy that project for it to take effect.
@@ -41,6 +43,13 @@ const VARIANTS = {
   "wedding-reception": {
     groomFirst: true,
     eventIds: ["anand-karaj", "reception"],
+    showScratchReveal: true,
+    rsvpHref:
+      "https://docs.google.com/forms/d/e/1FAIpQLSeYKcuiXYOZU6EGUW2NMlubAqYm43RhmLfkbZP1fw3Z_gTrng/viewform?usp=header",
+  },
+  "sangeet-wedding-reception": {
+    groomFirst: true,
+    eventIds: ["sangeet", "anand-karaj", "reception"],
     showScratchReveal: true,
     rsvpHref:
       "https://docs.google.com/forms/d/e/1FAIpQLSeYKcuiXYOZU6EGUW2NMlubAqYm43RhmLfkbZP1fw3Z_gTrng/viewform?usp=header",
