@@ -11,7 +11,7 @@
 //   "wedding-reception"      → Mohit first, Anand Karaj + The Royal Reception,
 //                              its own RSVP form
 //   "sangeet-wedding-reception" → Mohit first, Sangeet + Anand Karaj + Reception,
-//                              same RSVP form as wedding-reception
+//                              its own RSVP form
 //
 // The value is read at build time, so after changing it in Vercel you must
 // redeploy that project for it to take effect.
@@ -52,7 +52,7 @@ const VARIANTS = {
     eventIds: ["sangeet", "anand-karaj", "reception"],
     showScratchReveal: true,
     rsvpHref:
-      "https://docs.google.com/forms/d/e/1FAIpQLSeYKcuiXYOZU6EGUW2NMlubAqYm43RhmLfkbZP1fw3Z_gTrng/viewform?usp=header",
+      "https://docs.google.com/forms/d/e/1FAIpQLSepaBojRUp2D7Dd-z4lTgDRmbsBJp3yKpogI1kQ3KRK15is1w/viewform?usp=header",
   },
 } satisfies Record<string, VariantConfig>;
 
